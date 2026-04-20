@@ -16,6 +16,7 @@ public class MoveToClickPosition : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        rb.freezeRotation = true;
         targetPosition = rb.position;
     }
         
