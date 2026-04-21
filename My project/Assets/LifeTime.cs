@@ -4,24 +4,28 @@ using UnityEngine;
 
 public class LifeTime : MonoBehaviour
 {
-    // Start is called before the first frame update
-   [SerializeField] private float minLifetime = 4f;
-    [SerializeField] private float maxLifetime = 10f;
+    [SerializeField] private float minLifetime = 8f;
+    [SerializeField] private float maxLifetime = 9f;
+
+    private bool isResolved = false;
 
     void Start()
     {
-        // Randomly destroy the coin between min and max time
         float lifetime = Random.Range(minLifetime, maxLifetime);
-        Destroy(gameObject, lifetime);
+        Invoke(nameof(HandleTimeout), lifetime);
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    private void HandleTimeout()
     {
-        if (other.CompareTag("Player"))
-        {
-            // Add score here
-            Destroy(gameObject); // Pick up immediately
-        }
+        if (isResolved) return;
+
+        isResolved = true;
+        GameManager.Instance.IncrementDead();
+        Destroy(gameObject);
     }
 
+    public void MarkAsResolved()
+    {
+        isResolved = true;
+    }
 }
